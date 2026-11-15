@@ -6,17 +6,19 @@ delegation-rules is an agent delegation system for Claude Code, Cursor, Codex an
 
 ```mermaid
 flowchart TD
-    U["You"] -->|task| O["Orchestrator, the expensive model"]
+    U["You"] -->|task, and changes at any time| O["Orchestrator, the expensive model"]
     O -->|recon brief| E["Explorer, cheap model"]
     E -->|findings with evidence| O
     O -->|open questions, once| U
     U -->|answers| O
-    O -->|brief with standing rules, task, files, checks| W["Worker, cheap model"]
-    W -->|checks green| R["Reviewer, fresh cheap model"]
+    O -->|brief with standing rules, task, files, checks, then the collected changes| W["Worker, cheap model"]
+    W -->|quick checks green| O
+    O -->|its own pre-final review, then a short summary| U
+    U -->|confirm, or changes| O
+    O -->|after your word, the final review| R["Reviewer, fresh cheap model"]
     R -->|FAIL with a report| W
     R -->|PASS| O
-    O -->|its own full acceptance review finds a defect| W
-    O -->|accepted after its own full review| U
+    O -->|ready to use| U
     W -.->|commands it may not run| O
     O -.->|a script for you, nothing irreversible| U
 ```
@@ -27,8 +29,10 @@ flowchart TD
 - A thin agent file turns each cheap model into a delegate. It pins the model and refuses any brief that lacks the standing rules.
 - Explorers read and report with evidence, and say what they did not search.
 - Workers edit only the files named and run the named checks until they are green.
-- A fresh reviewer judges the result against the acceptance list and answers PASS, PASS-WITH-NOTES, FAIL or ESCALATE. On FAIL the same worker fixes it, and the reviewer looks again.
-- The orchestrator works from the delegates' reports during the loop, each verified by its delegate before hand-back, and reads the result itself once, as the last step before it accepts.
+- Everything you ask for goes on a request list. Changes you send while the work is going on are collected, together with the orchestrator's own findings and the review notes that need no decision from you, and go to the same worker in batches; while the work is being built, only quick checks run and nothing is reviewed in full.
+- While the work is being built the orchestrator works from the delegates' reports, each verified by its delegate before hand-back.
+- When everything on the list is implemented, the orchestrator tells you, runs the full checks, reads the whole result itself once and has what it finds fixed. Then it gives you a short summary, organised by what you asked for, and waits for your word: confirm, or changes.
+- After your word a fresh reviewer does the final review of everything that changed and answers PASS, PASS-WITH-NOTES, FAIL or ESCALATE. On FAIL the same worker fixes it and the complete final review runs again; notes alone never cause a repeat. The fixes a review brings are made without asking you to confirm again; notes that are yours to decide are listed for you at the end.
 - Delegates never ask anyone anything. They run only what the brief and the session notes allow, and hand back whatever they may not run.
 - The orchestrator learns the sandbox and permission settings once per session, keeps them in those notes, and passes them on.
 - Nothing irreversible happens without you: no commits, no deploys, no messages to real people.
