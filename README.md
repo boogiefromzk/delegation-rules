@@ -36,6 +36,7 @@ flowchart TD
 - Delegates never ask anyone anything. They run only what the brief and the session notes allow, and hand back whatever they may not run.
 - The orchestrator learns the sandbox and permission settings once per session, keeps them in those notes, and passes them on.
 - Nothing irreversible happens without you: no commits, no deploys, no messages to real people.
+- When the delegate model's usage limit is reached, the orchestrator stops and tells you; it never puts delegates on its own, expensive model.
 
 ## What is in `dist/`
 
