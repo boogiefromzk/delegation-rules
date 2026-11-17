@@ -14,8 +14,8 @@ flowchart TD
     O -->|brief with standing rules, task, files, checks, then the collected changes| W["Worker, cheap model"]
     W -->|quick checks green| O
     O -->|its own pre-final review, then a short summary| U
-    U -->|confirm, or changes| O
-    O -->|after your word, the final review| R["Reviewer, fresh cheap model"]
+    U -->|answers, when something was asked| O
+    O -->|the final review| R["Reviewer, fresh cheap model"]
     R -->|FAIL with a report| W
     R -->|PASS| O
     O -->|ready to use| U
@@ -31,8 +31,8 @@ flowchart TD
 - Workers edit only the files named and run the named checks until they are green.
 - Everything you ask for goes on a request list. Changes you send while the work is going on are collected, together with the orchestrator's own findings and the review notes that need no decision from you, and go to the same worker in batches; while the work is being built, only quick checks run and nothing is reviewed in full.
 - While the work is being built the orchestrator works from the delegates' reports, each verified by its delegate before hand-back.
-- When everything on the list is implemented, the orchestrator tells you, runs the full checks, reads the whole result itself once and has what it finds fixed. Then it gives you a short summary, organised by what you asked for, and waits for your word: confirm, or changes.
-- After your word a fresh reviewer does the final review of everything that changed and answers PASS, PASS-WITH-NOTES, FAIL or ESCALATE. On FAIL the same worker fixes it and the complete final review runs again; notes alone never cause a repeat. The fixes a review brings are made without asking you to confirm again; notes that are yours to decide are listed for you at the end.
+- When everything on the list is implemented, the orchestrator tells you, runs the full checks, reads the whole result itself once, while a cheap reader checks the facts stated in the changed documents and comments against their sources, and has what both find fixed. Then it gives you a short summary, organised by what you asked for, and asks once what is still open; a proposal of its own only when it is important and related to the work. With nothing to ask it goes on: it never asks you just to confirm.
+- Then a fresh reviewer does the final review of everything that changed and answers PASS, PASS-WITH-NOTES, FAIL or ESCALATE. What it leaves for you alone to decide is asked once, right after it, and your answers are built and checked like a fix. On FAIL the same worker fixes it, the checks run, and the reviewers of the changed parts look again only at what changed and at what depends on it. A second review follows only when code changed: it reads again, completely, the parts where it changed, or everything when a large part was rebuilt; a note that is not built never causes one. An open finding is never handed to you. Later you are asked once, and only what blocks a fix and is yours alone to decide, or when no way is left; other proposals are listed at the end.
 - Delegates never ask anyone anything. They run only what the brief and the session notes allow, and hand back whatever they may not run.
 - The orchestrator learns the sandbox and permission settings once per session, keeps them in those notes, and passes them on.
 - Nothing irreversible happens without you: no commits, no deploys, no messages to real people.
