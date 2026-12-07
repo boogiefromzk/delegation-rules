@@ -32,7 +32,7 @@ flowchart TD
 - A task arrives. The orchestrator, which always carries the rule, first sends a small explorer to find the files involved and the open questions, unless the request already gives them.
 - It asks you those questions once and cuts the work into short tasks.
 - While the questions wait for your answers, the work that does not depend on them goes on.
-- For each task it writes a brief: the standing rules of the role, pasted word for word, then exactly what to do and why, which files, which checks, which commands it may run according to the tool's permission settings, and a time cap.
+- For each task it writes a brief: the standing rules of the role, pasted word for word, then exactly what to do and why, which files, which checks, and which commands it may run according to the tool's permission settings. A brief sets no time for the work: a delegate takes the time its task needs, and the orchestrator looks at one that takes longer than planned, and then lets it go on working, restarts it when it hangs, or corrects its task.
 - A thin agent file turns each cheap model into a delegate. It pins the model and refuses any brief that lacks the standing rules.
 - Explorers read and report each finding as a plain sentence with its evidence under it, and say what they did not search. What comes back to the orchestrator carries its evidence, never a summary alone.
 - Workers edit only the files named and run the named checks until they are green. A worker that writes a text is told where to look and what the text is for. It writes for a reader from the first draft, states as fact only what it can point to, and names that source.
