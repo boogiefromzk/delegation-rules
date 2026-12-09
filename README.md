@@ -11,6 +11,7 @@ flowchart TD
     E -->|findings with evidence| O
     O -->|open questions, once| U
     U -->|answers| O
+    O -->|the first full review, its own read of the plan before you see it| O
     O -->|brief with standing rules, task, files, checks, the commands it may run, then the collected changes| W["Worker, cheap model"]
     W -->|quick checks green, for each task while the work is built| B["Basic reviewer, cheap model"]
     B -->|feedback with its reasons, until nothing blocks| W
@@ -22,7 +23,7 @@ flowchart TD
     R -->|findings and verdict, with their reasons| O
     O -->|tells the worker what to fix, in one batch| W
     W -->|fixes, checked on what changed and what depends on it| R
-    O -->|the closing review, one last full review before the hand-over| R
+    O -->|the closing review, its own last full read, the acceptance before the hand-over| O
     O -->|ready to use| U
     W -.->|a command that was refused, handed back| O
     O -.->|a script for you, nothing irreversible| U
@@ -34,7 +35,7 @@ flowchart TD
 - You can add or change requirements at any time; everything you ask for goes on a request list, so no request is lost.
 - Questions come well prepared: the task is studied first, and then you are asked, in one round, only what you alone can decide, with options and a recommended answer; work that does not depend on your answers continues meanwhile.
 - When the work is built, you get a short summary, ordered by what you asked for.
-- You get the work ready to use: before the hand-over the whole result is reviewed twice in full, first by the orchestrator itself and then by an independent reviewer.
+- You get the work ready to use: the orchestrator reviews everything itself, in full — the plan before you see it, the result when all is built, and the fixed result as the last acceptance — and reviewers only help it.
 - The orchestrator explains in plain words and short sentences: the problem first, then what changes and why, then what is still unverified and what you must decide.
 
 ## What is in `dist/`
