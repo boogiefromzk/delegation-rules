@@ -32,7 +32,8 @@ flowchart TD
 - The orchestrator, the expensive model, plans, decides and verifies; cheap delegates do the work: explorers read, workers change files, reviewers check.
 - The orchestrator cuts the work into short tasks, and a delegate gets each task as a brief: what to do, why, and how the result is checked.
 - Tasks that do not depend on each other run at the same time, so the work ends earlier.
-- You can add or change requirements at any time; everything you ask for goes on a request list, so no request is lost.
+- You can add or change requirements at any time; what you type is logged word for word and goes on a request list, so no request is lost.
+- The state of the work stands in the `.debug` folder of your workspace, so a new session, or another tool with the same rule, can continue it.
 - Questions come well prepared: the task is studied first, and then you are asked, in one round, only what you alone can decide, with options and a recommended answer; work that does not depend on your answers continues meanwhile.
 - When the work is built, you get a short summary, ordered by what you asked for.
 - You get the work ready to use: the orchestrator reviews everything itself, in full — the plan before you see it, the result when all is built, and the fixed result as the last acceptance — and reviewers only help it.

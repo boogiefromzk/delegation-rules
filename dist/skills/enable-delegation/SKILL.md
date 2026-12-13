@@ -220,6 +220,15 @@ Never a `Read(~/.grok/auth.json)` deny: Claude Code copies `Read(…)` denies in
 - G5. Write a minimal valid brief under `.debug/` (gate line `# Brief — explore: <title>`, the explore block pasted verbatim from the rule's "Role blocks" section, the task "list the top-level entries of `<dir>`", and `Working directory: <dir>`) and run `grok-delegate explore "<absolute path>"`. `printenv GROK_SANDBOX` must print the G4 result first, else the script runs with grok's own default (`off`, unless `config.toml` sets `[sandbox] profile`); no new session is needed. Pass: line 1 `GROK OK`, line 2 `session <UUID>`, then a listing; it spends a little quota.
 - G6. `grok-delegate explore "<file without the block>"`, for example a file holding only `hello`: the output is exactly `BRIEF REJECTED — standing rules missing` and the exit code is 3; grok does not run, so no session and no quota.
 
+## The tool's own memory
+
+The rule keeps the state of a work in `<workspace>/.debug/` ("Contexts"), so the memory that the tool keeps by itself between sessions must be off. Look, don't write: show the user what to change.
+
+- Claude Code: "auto memory" (notes per project under `~/.claude/projects/`), on by default. Off is `"autoMemoryEnabled": false` at the top level of `~/.claude/settings.json`. The variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY` must not be `0`: that value forces the memory on whatever the key says. Tell the user: the notes already there stay on disk but are no longer read, so a preference that should still hold moves into their own rules.
+- Codex: "Memories", off by default. `[features]` in `~/.codex/config.toml` must not have `memories = true` (or the older name, `memory_tool = true`). You check: **Settings** → **Personalization** → **Enable Codex memories** in the ChatGPT desktop app is off.
+- Cursor (its Memories feature was removed in version 2.1)
+- Zed: nothing to turn off.
+
 ## Telemetry and training data
 
 Run this part in the tool you are running in (and for grok when the Grok section is in use), after the checks above. Same rules: look, don't write; show the user the missing lines (for a TOML file, merged into the tables it already has — a repeated table header is invalid); account-level choices are "you check", with the steps listed under each tool. Three kinds, never confused: **telemetry** (usage metrics, crash reports), **feedback** (explicit submissions, surveys, thread sharing) and **training** (the vendor learning from your content — mostly an account setting, not a file). Update checks are listed as optional: they are not tracking, and off means no update checks.
