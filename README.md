@@ -61,3 +61,5 @@ flowchart TD
 Claude Code can only run Claude models as subagents, so its delegates are Sonnet by default. With xAI's `grok` command-line tool installed and logged in, the delegates can run on Grok 4.7 instead: the orchestrator hands each brief to `grok-delegate`, a small script that checks the brief, starts `grok` with the role's tool limits, and returns Grok's report word for word.
 - `/enable-delegation` detects `grok`, asks whether you want Grok delegates, and shows the settings lines and links to add; it writes nothing itself.
 - The switch is one line in the `env` block of `~/.claude/settings.json`: `"DELEGATE_TO": "grok"` for Grok; the line removed for Sonnet.
+- The same script can run a worker and its reviewer as a pair: the two hand work to each other, and the orchestrator is woken once, when the review is over.
+- When a launch reports "Not signed in", grok's login has expired: run `grok login` again.
