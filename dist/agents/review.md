@@ -1,7 +1,7 @@
 ---
 name: review
 description: "(Claude Code) Review delegate: independent check of a delegate's work against the acceptance list; report in .debug/<task>/review-<n>.md, verdict line back. The brief must open with the gate line '# Brief — review: <title>' and carry the review role block from the delegation rule; anything else is rejected."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: xhigh
 permissionMode: dontAsk
 omitClaudeMd: true

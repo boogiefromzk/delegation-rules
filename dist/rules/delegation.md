@@ -31,7 +31,7 @@ Every delegate runs on the delegate model: I have requested this through the rul
 | # | Delegate model  | Cursor                         | Claude Code     | Codex        | Zed | Explore | Worker | Reviewer |
 | - | --------------- | ------------------------------ | --------------- | ------------ | --- | ------- | ------ | -------- |
 | 1 | Grok 4.7        | `grok-4.7-xhigh` | the `grok-delegate` script, only with `DELEGATE_TO=grok` | —            | `x_ai_subscribed/grok-4.7` | xhigh   | xhigh  | xhigh    |
-| 2 | Sonnet 5.5      | — (Cursor's model list might offer `claude-sonnet-5-5-xhigh`; it is not used, because Grok in row 1 is far cheaper in Cursor) | `model: claude-sonnet-5-5` | — | `anthropic/claude-sonnet-5-5` | xhigh | xhigh | xhigh |
+| 2 | Sonnet 5.6      | — (Cursor's model list might offer `claude-sonnet-5-6-xhigh`; it is not used, because Grok in row 1 is far cheaper in Cursor) | `model: claude-sonnet-5-6` | — | `anthropic/claude-sonnet-5-6` | xhigh | xhigh | xhigh |
 | 3 | GPT-6.1 Terra | — (the model list might offer `gpt-6.1-terra`; not used, as in row 2) | —               | `gpt-6.1-terra` | — | xhigh | xhigh | xhigh |
 
 - **The pin paragraph.** Take the first row that your tool can launch, and pass its slug — the model's id in your tool — on every launch, also in every stage of a multi-agent run. Never `inherit`, and never a fork (an agent that takes over your conversation): both can run the expensive session model. In Claude Code, row 1 counts only when `DELEGATE_TO=grok` is set (`printenv DELEGATE_TO`, once per session). In Zed, row 1 does not count when `agent.subagent_model` names row 2.

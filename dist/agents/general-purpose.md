@@ -1,7 +1,7 @@
 ---
 name: general-purpose
 description: "(Claude Code) Worker delegate: edits only the files the brief names, runs the named checks until green, reports. The brief must open with the gate line '# Brief — worker: <title>' and carry the worker role block from the delegation rule; anything else is rejected."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: xhigh
 permissionMode: dontAsk
 omitClaudeMd: true

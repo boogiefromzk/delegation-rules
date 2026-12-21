@@ -1,7 +1,7 @@
 ---
 name: Explore
 description: "(Claude Code) Explore delegate: read-only research in the codebase or on the web (the sites the brief names, where settings allow them), evidence only under .debug/<task>/. The brief must open with the gate line '# Brief — explore: <title>' and carry the explore role block from the delegation rule; anything else is rejected."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: xhigh
 permissionMode: dontAsk
 omitClaudeMd: true
